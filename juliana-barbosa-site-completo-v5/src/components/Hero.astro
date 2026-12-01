@@ -19,8 +19,9 @@ const spoken = hero.rotating.slice(0, -1).join(", ") + " e " + hero.rotating[her
     </p>
 
     <h1 id="hero-name" class="hero__name">
-      <span class="hero__first script" data-hero="first">{hero.firstName}</span>
-      <span class="hero__last caps" data-hero="last">{hero.lastName}</span>
+      <!-- formatação do pdf: nome em sans black rosa, sobrenome em script branca por cima -->
+      <span class="hero__first" data-hero="first">{hero.firstName}</span>
+      <span class="hero__last script" data-hero="last">{hero.lastName}</span>
     </h1>
 
     <p class="rotator-line" data-hero="intro">

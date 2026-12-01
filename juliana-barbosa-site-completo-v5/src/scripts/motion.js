@@ -39,14 +39,15 @@ function heroTimeline() {
     .fromTo('[data-hero="pills"] > *', { autoAlpha: 0, y: -8 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.05 }, "pills")
 
     .addLabel("name", "pills+=0.2")
+    // "juliana" sobe em bloco; "barbosa" é escrito por cima, da esquerda para a direita
     .fromTo('[data-hero="first"]',
-      { autoAlpha: 1, clipPath: WRITE_FROM },
-      { clipPath: WRITE_TO, duration: 1.2, ease: "power2.inOut", clearProps: "clipPath" },
+      { autoAlpha: 0, yPercent: 18 },
+      { autoAlpha: 1, yPercent: 0, duration: 0.8 },
       "name")
     .fromTo('[data-hero="last"]',
-      { autoAlpha: 0, x: 32 },
-      { autoAlpha: 1, x: 0, duration: 0.8 },
-      "name+=0.85")
+      { autoAlpha: 1, clipPath: WRITE_FROM },
+      { clipPath: WRITE_TO, duration: 1.2, ease: "power2.inOut", clearProps: "clipPath" },
+      "name+=0.45")
 
     .addLabel("intro", "name+=1.0")
     .fromTo('.rotator-line', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.6 }, "intro")

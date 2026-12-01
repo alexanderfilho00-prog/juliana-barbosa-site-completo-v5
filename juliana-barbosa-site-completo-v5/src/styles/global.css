@@ -259,18 +259,23 @@ strong { font-weight: 700; color: var(--white); }
 }
 .hero__text { min-width: 0; container-type: inline-size; }
 
-.hero__name { display: flex; flex-direction: column; }
+/* nome: "juliana" em sans black rosa; "barbosa" em script branca atravessando as letras */
+.hero__name { display: grid; position: relative; container-type: inline-size; padding-block: .1em .35em; }
+.hero__first, .hero__last { grid-area: 1 / 1; white-space: nowrap; }
 .hero__first {
-  display: block; white-space: nowrap;
-  font-size: clamp(4rem, 33cqi, 16rem); line-height: 1.05;
-  color: var(--paper);
-  padding: .02em .12em .1em .5em;
+  font-family: var(--sans); font-weight: 1000;
+  font-size: clamp(3.6rem, 27cqi, 15rem); line-height: .95;
+  letter-spacing: -.055em; color: var(--poppy);
+  padding-right: .06em;
 }
 .hero__last {
-  display: block; align-self: flex-end; white-space: nowrap;
-  font-size: clamp(1.9rem, 12cqi, 5.6rem); line-height: 1;
-  color: var(--poppy);
-  margin-top: -.55em; padding-right: .12em;
+  align-self: end; justify-self: start;
+  margin-left: 20cqi; margin-bottom: -.1em;
+  font-size: clamp(2.8rem, 21cqi, 11.5rem); line-height: 1;
+  color: var(--white);
+  -webkit-text-stroke: 0; /* traço fino, como a edwardian do pdf */
+  rotate: -4deg;
+  padding: .05em .15em .1em .1em;
 }
 
 /* palavra que alterna: caixa de tamanho fixo */
