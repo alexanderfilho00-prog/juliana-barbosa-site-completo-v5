@@ -56,8 +56,9 @@ export const nav = [
 ];
 
 export const hero = {
-  firstName: "juliana",
-  lastName: "barbosa",
+  // maiúsculas só no nome do hero, como no pdf de formatação
+  firstName: "Juliana",
+  lastName: "Barbosa",
   subtitle: ["marketing & community", "brand strategy"],
   rotating: ["conteúdo", "brand strategy", "creative strategy"],
   role: "candidatura à vaga de coordenadora de marketing na makai",

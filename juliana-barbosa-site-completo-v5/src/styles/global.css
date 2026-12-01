@@ -259,23 +259,30 @@ strong { font-weight: 700; color: var(--white); }
 }
 .hero__text { min-width: 0; container-type: inline-size; }
 
-/* nome: "juliana" em sans black rosa; "barbosa" em script branca atravessando as letras */
-.hero__name { display: grid; position: relative; container-type: inline-size; padding-block: .1em .35em; }
-.hero__first, .hero__last { grid-area: 1 / 1; white-space: nowrap; }
+/* nome (pdf de formatação): "Juliana" em sans black rosa com letras coladas;
+   "Barbosa" em script formal branca, do mesmo comprimento, deslocada para baixo
+   e para a direita — só o B e os laços sobem por cima das letras rosa.
+   todas as medidas em em, relativas ao tamanho do "Juliana". */
+.hero__name {
+  position: relative; display: block;
+  font-size: clamp(2.6rem, 19.5cqi, 11rem);
+  padding-bottom: .1em;
+}
 .hero__first {
-  font-family: var(--sans); font-weight: 1000;
-  font-size: clamp(3.6rem, 27cqi, 15rem); line-height: .95;
-  letter-spacing: -.055em; color: var(--poppy);
-  padding-right: .06em;
+  display: block; width: max-content; white-space: nowrap;
+  font-family: "Inter Variable", "Inter", var(--sans); font-weight: 900;
+  font-size: 1em; line-height: .9; letter-spacing: -.07em;
+  color: var(--poppy);
+  padding-right: .08em;
 }
 .hero__last {
-  align-self: end; justify-self: start;
-  margin-left: 20cqi; margin-bottom: -.1em;
-  font-size: clamp(2.8rem, 21cqi, 11.5rem); line-height: 1;
+  display: block; width: max-content; white-space: nowrap;
+  font-family: "Pinyon Script", var(--script); font-weight: 400;
+  font-size: 1.42em; line-height: 1;
   color: var(--white);
-  -webkit-text-stroke: 0; /* traço fino, como a edwardian do pdf */
-  rotate: -4deg;
-  padding: .05em .15em .1em .1em;
+  -webkit-text-stroke: 0;
+  margin-left: .36em; margin-top: -.44em;
+  padding: .05em .15em .05em .1em;
 }
 
 /* palavra que alterna: caixa de tamanho fixo */
