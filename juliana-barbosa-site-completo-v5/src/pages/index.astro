@@ -5,7 +5,7 @@ import "../styles/global.css";
 import sansUrl from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
 import scriptUrl from "@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2?url";
 
-import { site } from "../data/content.js";
+import { site, photo } from "../data/content.js";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import Work from "../components/Work.astro";
@@ -31,7 +31,7 @@ import Contact from "../components/Contact.astro";
     <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={scriptUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/tex-gyre-bonum-italic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/images/juliana-card.webp" as="image" />
+    {photo.src && <link rel="preload" href={photo.src} as="image" />}
     <script is:inline>
       // estados iniciais das animações só existem com JS (com movimento reduzido, viram fades curtos).
       // se o script de animação não carregar em 3s, tudo aparece sem animação.

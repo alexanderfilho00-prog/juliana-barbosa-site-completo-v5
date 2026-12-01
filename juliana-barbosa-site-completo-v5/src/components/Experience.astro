@@ -1,14 +1,14 @@
 ---
 import { experience } from "../data/content.js";
-const words = experience.title.split(" ");
+const [scriptPart, capsPart] = experience.titleParts;
 ---
 <section class="xp-sec" id="trajetoria" aria-labelledby="xp-title">
   <div class="wrap">
     <div class="xp-head">
       <div class="xp-head__text">
         <h2 id="xp-title" class="xp-title" aria-label={experience.title}>
-          <span class="script" data-write>{words.slice(0, -1).join(" ")}</span>
-          <span class="caps" data-follow>{words[words.length - 1]}</span>
+          <span class="script" data-write>{scriptPart}</span>
+          {capsPart && <span class="caps" data-follow>{capsPart}</span>}
         </h2>
       </div>
     </div>

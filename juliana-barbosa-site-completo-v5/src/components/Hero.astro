@@ -36,25 +36,21 @@ const spoken = hero.rotating.slice(0, -1).join(", ") + " e " + hero.rotating[her
 
     <div class="hero__intro" data-hero="intro">
       <p class="hero__tagline">
-        <strong class="hero__main">{hero.taglineMain}</strong>
-        {" "}
-        <span class="hero__rest">{hero.taglineRest}</span>
+        <strong class="hero__main">{hero.role}</strong>
+        <span class="hero__city">{hero.city}</span>
       </p>
-      <p class="hero__focus">
-        <span class="pill pill--solid">{hero.focusLabel}</span>
-        <em class="hero__focus-value caps">{hero.focus}</em>
-      </p>
+      <p class="hero__rest">{hero.intro}</p>
       <a class="btn" href={hero.cta.href}>{hero.cta.label}</a>
     </div>
   </div>
 
   <div class="hero__visual">
     <Arrow class="hero__arrow" />
-    <figure class="card" data-hero="photo">
+    <figure class:list={["card", { "card--print": photo.frame === "print" }]} data-hero="photo">
       {photo.src ? (
         <>
-          <img class="card__img" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="eager" fetchpriority="high" decoding="async" />
-          <span class="card__flash" aria-hidden="true" style={`--card:url(${photo.src})`}></span>
+          <img class="card__img" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="eager" fetchpriority="high" decoding="async" style={photo.position ? `object-position:${photo.position}` : undefined} />
+          <span class="card__flash" aria-hidden="true" style={photo.frame === "print" ? undefined : `--card:url(${photo.src})`}></span>
         </>
       ) : (
         <div class="card__placeholder" aria-hidden="true"><span class="script">jb</span></div>

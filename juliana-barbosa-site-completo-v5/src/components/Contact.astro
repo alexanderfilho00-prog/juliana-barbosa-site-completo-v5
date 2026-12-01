@@ -1,5 +1,5 @@
 ---
-import { closing, contact, hero, art } from "../data/content.js";
+import { closing, contact, art } from "../data/content.js";
 import Obj from "./Obj.astro";
 
 // só aparecem os contatos preenchidos em content.js
@@ -7,8 +7,15 @@ const items = [
   contact.email && { label: "e-mail", value: contact.email, href: `mailto:${contact.email}` },
   contact.linkedin && { label: "linkedin", value: contact.linkedin.replace(/^https?:\/\/(www\.)?/, ""), href: contact.linkedin, external: true },
   contact.instagram && { label: "instagram", value: contact.instagram.replace(/^https?:\/\/(www\.)?/, ""), href: contact.instagram, external: true },
+  contact.whatsapp && { label: "whatsapp", value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`, external: true },
   contact.phone && { label: "telefone", value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}` },
 ].filter(Boolean);
+
+// botões: só aparecem com destino real (contato e currículo em content.js)
+// prioridade: whatsapp → e-mail → linkedin → telefone
+const waHref = contact.whatsapp ? `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}` : null;
+const talkHref = waHref || (contact.email ? `mailto:${contact.email}` : contact.linkedin || (contact.phone ? `tel:${contact.phone.replace(/[^\d+]/g, "")}` : null));
+const talkExternal = !!waHref || (!contact.email && !!contact.linkedin);
 ---
 <section class="contact" id="contato" aria-labelledby="contact-title">
   <div class="wrap contact__inner">
@@ -28,9 +35,14 @@ const items = [
         ))}
       </ul>
     )}
+    {(talkHref || contact.resume) && (
+      <p class="contact__actions">
+        {talkHref && <a class="btn btn--ink" href={talkHref} {...(talkExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{closing.talkLabel}</a>}
+        {contact.resume && <a class="btn btn--paper" href={contact.resume} download>{closing.resumeLabel}</a>}
+      </p>
+    )}
   </div>
   <footer class="footer wrap">
-    <p>{hero.firstName} {hero.lastName} · {hero.subtitle[2]}</p>
-    <p>{closing.footer}</p>
+    <p>{closing.signature}</p>
   </footer>
 </section>

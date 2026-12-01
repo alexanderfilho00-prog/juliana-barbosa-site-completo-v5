@@ -88,7 +88,7 @@ a { color: inherit; }
   letter-spacing: 0; text-transform: none;
   -webkit-text-stroke: .018em currentColor; paint-order: stroke fill; /* engrossa o traço, como na Renaissance */
 }
-.caps { font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; }
+.caps { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
 
 /* pílulas da referência */
 .pills { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 0; margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem); }
@@ -96,7 +96,7 @@ a { color: inherit; }
 .pill {
   display: inline-block;
   font-family: var(--sans); font-weight: 700; font-size: .8125rem; line-height: 1.2;
-  text-transform: uppercase; letter-spacing: .01em; white-space: nowrap;
+  letter-spacing: .01em; white-space: nowrap;
   padding: .45em 1.05em; border: 2px solid var(--paper); border-radius: 999px;
 }
 .pill--solid { background: var(--paper); color: var(--ink); }
@@ -157,7 +157,7 @@ strong { font-weight: 700; color: var(--white); }
   text-decoration: none;
   padding: .95em 1.6em;
   border: 2px solid var(--ink); border-radius: 999px;
-  text-transform: uppercase; letter-spacing: .01em;
+  letter-spacing: .01em;
   background: var(--pastel); color: var(--ink);
   box-shadow: 0 0 0 0 var(--shadow);
   transition: translate 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color 200ms ease, scale 120ms var(--ease-out);
@@ -166,7 +166,7 @@ strong { font-weight: 700; color: var(--white); }
 
 .lsticker {
   display: inline-block;
-  font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: uppercase;
+  font-family: var(--serif); font-style: italic; font-weight: 400;
   font-size: 1.05rem; line-height: 1.1; letter-spacing: 0;
   padding: .5em .9em .55em;
   border-radius: 6px; border: 1.5px solid var(--ink);
@@ -210,7 +210,7 @@ strong { font-weight: 700; color: var(--white); }
 }
 .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--header-h); }
 .logo {
-  font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: uppercase;
+  font-family: var(--serif); font-style: italic; font-weight: 400;
   font-size: 1.05rem; letter-spacing: 0;
   text-decoration: none; white-space: nowrap; line-height: 1;
   padding-block: .25em;
@@ -241,10 +241,14 @@ strong { font-weight: 700; color: var(--white); }
   :root { --header-h: 56px; }
   .logo__full { display: none; }
   .logo__short { display: inline; font-size: 1.4rem; }
-  .nav ul { gap: .25rem; }
-  .nav a { font-size: .75rem; padding: .3em .5em; }
+  .nav ul { gap: .15rem; }
+  .nav a { font-size: .7rem; padding: .3em .4em; }
 }
-@media (max-width: 350px) { .nav a { font-size: .6875rem; padding: .3em .35em; } }
+@media (max-width: 370px) {
+  .logo { display: none; }
+  .header__inner { justify-content: center; }
+  .nav a { font-size: .66rem; padding: .3em .32em; }
+}
 
 /* ---------- hero ---------- */
 .hero {
@@ -260,7 +264,7 @@ strong { font-weight: 700; color: var(--white); }
   display: block; white-space: nowrap;
   font-size: clamp(4rem, 33cqi, 16rem); line-height: 1.05;
   color: var(--paper);
-  padding: .02em .12em .1em .02em;
+  padding: .02em .12em .1em .5em;
 }
 .hero__last {
   display: block; align-self: flex-end; white-space: nowrap;
@@ -314,6 +318,7 @@ strong { font-weight: 700; color: var(--white); }
   background-size: 0% .12em;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
+.hero__city { display: block; margin-top: .6rem; font-size: .9375rem; font-weight: 600; color: var(--pastel); }
 .hero__rest { display: block; font-size: 1.0625rem; line-height: 1.7; color: var(--soft); max-width: 32rem; }
 
 .hero__focus { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
@@ -335,6 +340,10 @@ strong { font-weight: 700; color: var(--white); }
   -webkit-mask: var(--card) center / 100% 100% no-repeat;
           mask: var(--card) center / 100% 100% no-repeat;
 }
+/* modo "foto impressa": foto retangular com borda de papel, como foto instantânea */
+.card--print { background: var(--paper); padding: 4% 4% 16%; border-radius: 4px; rotate: -3deg; }
+.card--print .card__img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+.card--print .card__flash { -webkit-mask: none; mask: none; border-radius: 4px; }
 .card__placeholder {
   aspect-ratio: 3 / 4; display: grid; place-items: center; border-radius: var(--radius);
   background: var(--pastel); color: var(--ink); font-size: clamp(6rem, 30vw, 11rem);
@@ -387,7 +396,7 @@ strong { font-weight: 700; color: var(--white); }
 .tag {
   display: inline-block;
   padding: .55em 1.1em; border-radius: 999px;
-  font-family: var(--sans); font-weight: 700; font-size: .875rem; line-height: 1.2; text-transform: uppercase; letter-spacing: .01em;
+  font-family: var(--sans); font-weight: 700; font-size: .875rem; line-height: 1.2; letter-spacing: .01em;
   background: transparent; color: var(--paper); border: 1.5px solid var(--paper);
   transition: translate 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
 }
@@ -428,7 +437,7 @@ strong { font-weight: 700; color: var(--white); }
 }
 .why__item p { font-size: 1rem; line-height: 1.7; max-width: 46ch; }
 @media (min-width: 720px) { .why__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1200px) { .why__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* 4 argumentos: 2 × 2 a partir do tablet */
 
 /* ---------- por onde andei ---------- */
 .xp-sec { padding-block: var(--section-y); border-top: 1px solid var(--line); }
@@ -522,6 +531,7 @@ strong { font-weight: 700; color: var(--white); }
 .contact__title { display: flex; flex-direction: column; align-items: center; }
 .contact__title { font-size: clamp(2.8rem, 10vw, 9rem); }
 .contact__title .caps { padding-left: 0; color: var(--white); font-size: .75em; margin-top: -.25em; }
+.contact__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1rem; }
 .contact__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 2rem; }
 .contact__list li { display: flex; flex-direction: column; align-items: center; }
 .contact__label { font-family: var(--display); font-size: .875rem; font-weight: 700; }
